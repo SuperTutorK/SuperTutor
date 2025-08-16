@@ -5,10 +5,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Persistence;
 
-public class IdentityDbContext : IdentityDbContext<User, UserRole, Guid>
+public sealed class IdentityDbContext : IdentityDbContext<User, UserRole, Guid>
 {
     public IdentityDbContext(DbContextOptions<IdentityDbContext> options) : base(options)
     {
+        Database.Migrate();
+    }
+    
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        base.OnConfiguring(optionsBuilder);
         
+        optionsBuilder.LogTo(Console.WriteLine);
     }
 }
